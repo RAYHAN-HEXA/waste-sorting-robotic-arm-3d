@@ -5,7 +5,7 @@ Standalone Pick-and-Place Embedded System for **Metal, Wet, Glass, and Dry** was
 ## Live Interactive Links
 
 - **Live Wokwi Simulation (ESP32 + Custom PCA9685 Chip + 16×2 I2C LCD + 4-DOF Servos + HX711)**: https://wokwi.com/projects/484820245070804993
-- **Live 3D Hardware Visualizer & Verified IEEE Schematic (Vercel)**: *(updated after deploy)*
+- **Live 3D Hardware Visualizer & Verified IEEE Schematic (Vercel)**: https://waste-sorting-robotic-arm-3d.vercel.app
 
 ## Features Implemented
 
