@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "author": "Autonomous Multi-Sensor Waste Sorting Robotic Arm (ESP32 + PCA9685)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 28,
+      "left": -34,
+      "attrs": {}
+    },
+    {
+      "type": "chip-pca9685",
+      "id": "pca",
+      "top": 82,
+      "left": 212,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -186,
+      "left": -76,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27",
+        "background": "blue",
+        "color": "white"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_base",
+      "top": -186,
+      "left": 456,
+      "attrs": {
+        "horn": "single",
+        "hornColor": "#f59e0b"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_shoulder",
+      "top": -42,
+      "left": 456,
+      "attrs": {
+        "horn": "single",
+        "hornColor": "#38bdf8"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_elbow",
+      "top": 102,
+      "left": 456,
+      "attrs": {
+        "horn": "single",
+        "hornColor": "#a78bfa"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_gripper",
+      "top": 246,
+      "left": 456,
+      "attrs": {
+        "horn": "double",
+        "hornColor": "#10b981"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_ir",
+      "top": -110,
+      "left": -342,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_metal",
+      "top": -18,
+      "left": -342,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_moist",
+      "top": 66,
+      "left": -362,
+      "attrs": { "value": "120" }
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "hx711",
+      "top": 214,
+      "left": -428,
+      "attrs": { "type": "5kg" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": 242,
+      "left": 216,
+      "attrs": { "volume": "0.5" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_mode",
+      "top": 266,
+      "left": -146,
+      "attrs": { "value": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_reset",
+      "top": 274,
+      "left": -46,
+      "attrs": { "color": "blue", "label": "RST NVS" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_fault",
+      "top": 274,
+      "left": 54,
+      "attrs": { "color": "red", "label": "FAULT" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bin1",
+      "top": -88,
+      "left": 240,
+      "attrs": { "color": "orange", "label": "B1:METAL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bin2",
+      "top": -88,
+      "left": 292,
+      "attrs": { "color": "cyan", "label": "B2:WET" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bin3",
+      "top": -88,
+      "left": 344,
+      "attrs": { "color": "purple", "label": "B3:GLASS" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bin4",
+      "top": -88,
+      "left": 396,
+      "attrs": { "color": "limegreen", "label": "B4:DRY" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_b1",
+      "top": -28,
+      "left": 236,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_b2",
+      "top": -28,
+      "left": 288,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_b3",
+      "top": -28,
+      "left": 340,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_b4",
+      "top": -28,
+      "left": 392,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_title",
+      "top": -226,
+      "left": -372,
+      "attrs": { "text": "AUTONOMOUS WASTE SORTING ROBOTIC ARM (ESP32 + PCA9685 0x40 + LCD 0x27)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_ir",
+      "top": -138,
+      "left": -422,
+      "attrs": { "text": "1. IR PRESENCE (GPIO27): Flip RIGHT = Object on Pad" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_metal",
+      "top": -46,
+      "left": -422,
+      "attrs": { "text": "2. LJ12A3 METAL (GPIO26): Priority 1 -> Bin 1 (40deg)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_moist",
+      "top": 42,
+      "left": -422,
+      "attrs": { "text": "3. MOISTURE PAD (GPIO34 ADC1): >50% -> Bin 2 WET (85deg)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_hx",
+      "top": 188,
+      "left": -422,
+      "attrs": { "text": "4. HX711 LOAD CELL (GPIO32/33): Click -> >=50g = Bin 3 GLASS (130deg)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_mode",
+      "top": 318,
+      "left": -210,
+      "attrs": { "text": "4-BIN / 3-BIN    RESET NVS    FAULT BEEP" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_s0",
+      "top": -212,
+      "left": 454,
+      "attrs": { "text": "CH0: BASE MG996R (0/40/85/130/170)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_s1",
+      "top": -68,
+      "left": 454,
+      "attrs": { "text": "CH1: SHOULDER MG996R" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_s2",
+      "top": 76,
+      "left": 454,
+      "attrs": { "text": "CH2: ELBOW MG996R" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_s3",
+      "top": 220,
+      "left": 454,
+      "attrs": { "text": "CH3: GRIPPER SG90" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_bz",
+      "top": 334,
+      "left": 186,
+      "attrs": { "text": "BUZZER (GPIO25): 1x OK / 2x Fault" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "lcd:VCC", "esp:5V", "red", [ "h-24", "v390", "h24" ] ],
+    [ "lcd:GND", "esp:GND.1", "black", [ "h-36", "v348", "h36" ] ],
+    [ "lcd:SDA", "esp:21", "#38bdf8", [ "h-12", "v100", "h226", "v144" ] ],
+    [ "lcd:SCL", "esp:22", "#a855f7", [ "h-20", "v90", "h242", "v112" ] ],
+
+    [ "pca:VCC", "esp:3V3", "red", [ "h-18", "v-52", "h-254", "v16" ] ],
+    [ "pca:V+", "esp:5V", "#ef4444", [ "h-32", "v62", "h-238", "v-14" ] ],
+    [ "pca:GND", "esp:GND.2", "black", [ "h-24", "v-24", "h-88" ] ],
+    [ "pca:OE", "esp:GND.2", "black", [ "h-24", "v-48", "h-88" ] ],
+    [ "pca:SDA", "esp:21", "#38bdf8", [ "h-36", "v-42", "h-76" ] ],
+    [ "pca:SCL", "esp:22", "#a855f7", [ "h-44", "v-82", "h-68" ] ],
+
+    [ "pca:PWM0", "servo_base:PWM", "#f59e0b", [ "h58", "v-260" ] ],
+    [ "pca:PWM1", "servo_shoulder:PWM", "#38bdf8", [ "h70", "v-126" ] ],
+    [ "pca:PWM2", "servo_elbow:PWM", "#a78bfa", [ "h82", "v10" ] ],
+    [ "pca:PWM3", "servo_gripper:PWM", "#10b981", [ "h70", "v144" ] ],
+
+    [ "servo_base:V+", "esp:5V", "red", [ "h-20", "v408", "h-482" ] ],
+    [ "servo_shoulder:V+", "servo_base:V+", "red", [ "h-20", "v-144" ] ],
+    [ "servo_elbow:V+", "servo_shoulder:V+", "red", [ "h-20", "v-144" ] ],
+    [ "servo_gripper:V+", "servo_elbow:V+", "red", [ "h-20", "v-144" ] ],
+
+    [ "servo_base:GND", "esp:GND.2", "black", [ "h-32", "v258", "h-314" ] ],
+    [ "servo_shoulder:GND", "servo_base:GND", "black", [ "h-32", "v-144" ] ],
+    [ "servo_elbow:GND", "servo_shoulder:GND", "black", [ "h-32", "v-144" ] ],
+    [ "servo_gripper:GND", "servo_elbow:GND", "black", [ "h-32", "v-144" ] ],
+
+    [ "sw_ir:1", "esp:GND.1", "black", [ "v28", "h130", "v228" ] ],
+    [ "sw_ir:2", "esp:27", "#22c55e", [ "v42", "h160", "v186" ] ],
+    [ "sw_ir:3", "esp:3V3", "red", [ "v16", "h186", "v132" ] ],
+
+    [ "sw_metal:1", "esp:GND.1", "black", [ "v20", "h130", "v144" ] ],
+    [ "sw_metal:2", "esp:26", "#f59e0b", [ "v34", "h170", "v112" ] ],
+    [ "sw_metal:3", "esp:3V3", "red", [ "v12", "h186", "v48" ] ],
+
+    [ "pot_moist:GND", "esp:GND.1", "black", [ "v30", "h158", "v40" ] ],
+    [ "pot_moist:SIG", "esp:34", "#06b6d4", [ "v18", "h214", "v-56" ] ],
+    [ "pot_moist:VCC", "esp:3V3", "red", [ "v10", "h196", "v-72" ] ],
+
+    [ "hx711:VCC", "esp:3V3", "red", [ "h18", "v-174", "h188" ] ],
+    [ "hx711:GND", "esp:GND.1", "black", [ "h28", "v-48", "h164" ] ],
+    [ "hx711:DT", "esp:32", "#c084fc", [ "h44", "v-132", "h138" ] ],
+    [ "hx711:SCK", "esp:33", "#fb7185", [ "h56", "v-142", "h126" ] ],
+
+    [ "bz:2", "esp:25", "#ec4899", [ "v34", "h-344", "v-144" ] ],
+    [ "bz:1", "esp:GND.2", "black", [ "v18", "h-124", "v-208" ] ],
+
+    [ "sw_mode:1", "esp:GND.1", "black", [ "v-16", "h48", "v-48" ] ],
+    [ "sw_mode:2", "esp:13", "#eab308", [ "v-34", "h68", "v-40" ] ],
+    [ "sw_mode:3", "esp:3V3", "red", [ "v-52", "h32", "v-178" ] ],
+
+    [ "btn_reset:1.l", "esp:14", "#60a5fa", [ "h-12", "v-66", "h-14" ] ],
+    [ "btn_reset:2.l", "esp:GND.1", "black", [ "h-24", "v-94" ] ],
+
+    [ "btn_fault:1.l", "esp:4", "#f87171", [ "h-10", "v-32", "h52", "v-76" ] ],
+    [ "btn_fault:2.l", "esp:GND.2", "black", [ "h-18", "v-22", "h66", "v-196" ] ],
+
+    [ "led_bin1:A", "r_b1:1", "#f59e0b", [ "v0" ] ],
+    [ "r_b1:2", "esp:16", "#f59e0b", [ "v112", "h-138", "v34" ] ],
+    [ "led_bin1:C", "esp:GND.2", "black", [ "v14", "h-128", "v100" ] ],
+
+    [ "led_bin2:A", "r_b2:1", "#06b6d4", [ "v0" ] ],
+    [ "r_b2:2", "esp:17", "#06b6d4", [ "v104", "h-190", "v30" ] ],
+    [ "led_bin2:C", "led_bin1:C", "black", [ "v14", "h-52" ] ],
+
+    [ "led_bin3:A", "r_b3:1", "#a855f7", [ "v0" ] ],
+    [ "r_b3:2", "esp:18", "#a855f7", [ "v96", "h-242", "v26" ] ],
+    [ "led_bin3:C", "led_bin2:C", "black", [ "v14", "h-52" ] ],
+
+    [ "led_bin4:A", "r_b4:1", "#22c55e", [ "v0" ] ],
+    [ "r_b4:2", "esp:19", "#22c55e", [ "v88", "h-294", "v22" ] ],
+    [ "led_bin4:C", "led_bin3:C", "black", [ "v14", "h-52" ] ]
+  ],
+  "serialMonitor": {
+    "display": "auto"
+  }
+}

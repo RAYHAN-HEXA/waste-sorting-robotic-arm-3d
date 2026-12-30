@@ -1,0 +1,18 @@
+{
+  "name": "PCA9685 16-Ch I2C PWM (0x40)",
+  "author": "Waste Sorting Robotic Arm",
+  "pins": [
+    "VCC",
+    "GND",
+    "SDA",
+    "SCL",
+    "OE",
+    "V+",
+    "PWM5",
+    "PWM4",
+    "PWM3",
+    "PWM2",
+    "PWM1",
+    "PWM0"
+  ]
+}

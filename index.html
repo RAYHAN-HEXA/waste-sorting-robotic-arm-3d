@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Waste Sorting Robotic Arm — Visual 3D &amp; IEEE Schematic (Rev 1.0)</title>
+  <meta name="description" content="Interactive 3D hardware bench visualizer, live 5-state FSM simulator, and verified IEEE schematic diagram for the ESP32 + PCA9685 Autonomous Multi-Sensor Waste Sorting Robotic Arm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT PRIMARY VIEWPORT: 3D MODEL + SCHEMATIC DIAGRAM SWITCHER -->
+    <main class="viewport-pane">
+      <header class="topbar">
+        <div class="brand">
+          <span id="top-pwr-dot" class="pwr-dot on" title="System Logic Power"></span>
+          <div class="brand-text">
+            <h1>Autonomous Waste Sorting Robotic Arm — Visual 3D <span class="ver-badge">Rev 1.0</span></h1>
+            <p>Standalone ESP32 + PCA9685 (0x40) + 16×2 I2C LCD (0x27) + 4-DOF Arm + IR · LJ12A3 · Moisture · HX711</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <!-- View Mode Switcher: 3D Model <-> Schematic Diagram -->
+          <div class="view-switcher" role="tablist" aria-label="View Mode">
+            <button id="btn-view-3d" class="view-tab active" role="tab" aria-selected="true" title="Interactive 3D Workbench Model">
+              🧊 3D Model
+            </button>
+            <button id="btn-view-schematic" class="view-tab" role="tab" aria-selected="false" title="Switch to Verified IEEE Schematic Diagram">
+              📐 Schematic
+            </button>
+          </div>
+
+          <button id="btn-safety" class="pill-btn accent active" title="Highlight Dual-Rail Power Isolation, Common GND & 3.3V Protection">
+            ✨ Safety &amp; Isolation
+          </button>
+          <button id="btn-wires" class="pill-btn active" title="Toggle 3D Color-Coded Wiring Harness">
+            🧵 Wires
+          </button>
+          <button id="btn-explode" class="pill-btn" title="Exploded Assembly View (reveals Load Cell beneath Sensing Pad)">
+            🧩 Explode
+          </button>
+          <a href="https://wokwi.com/projects/484820245070804993" target="_blank" rel="noopener" class="pill-btn wokwi" title="Run Full ESP32 + PCA9685 Firmware Live on Wokwi">
+            ⚡ Live Wokwi
+          </a>
+          <button id="btn-schematic-modal" class="pill-btn primary" title="Open Fullscreen Verified IEEE Schematic PDF">
+            📄 Schematic PDF
+          </button>
+        </div>
+      </header>
+
+      <!-- 3D CANVAS WORKBENCH VIEW -->
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="three-canvas"></canvas>
+
+        <!-- Floating Camera Presets Bar -->
+        <nav class="cam-bar" aria-label="Camera Presets">
+          <button class="cam-btn active" data-cam="bench">🎯 Full Bench</button>
+          <button class="cam-btn" data-cam="arm">🤖 4-DOF Arm</button>
+          <button class="cam-btn" data-cam="pad">🧪 Sensing Pad</button>
+          <button class="cam-btn" data-cam="mcu">🧠 ESP32 + PCA9685</button>
+          <button class="cam-btn" data-cam="lcd">📟 16×2 LCD + Buzzer</button>
+          <button class="cam-btn" data-cam="bins">🗑️ 4 Sorting Bins</button>
+          <button class="cam-btn" data-cam="power">⚡ Dual-Rail PSU</button>
+        </nav>
+
+        <!-- Floating Live Telemetry HUD -->
+        <div class="hud-telemetry">
+          <div class="hud-cell">
+            <span class="hud-lbl">FSM STATE</span>
+            <span id="hud-fsm" class="hud-val cyan">1. IDLE</span>
+          </div>
+          <div class="hud-div"></div>
+          <div class="hud-cell">
+            <span class="hud-lbl">MATERIAL</span>
+            <span id="hud-mat" class="hud-val">READY</span>
+          </div>
+          <div class="hud-div"></div>
+          <div class="hud-cell">
+            <span class="hud-lbl">BASE / GRIP</span>
+            <span id="hud-angles" class="hud-val mono">0.0° · OPEN</span>
+          </div>
+          <div class="hud-div"></div>
+          <div class="hud-cell">
+            <span class="hud-lbl">10× AVG SENSORS</span>
+            <span id="hud-sensors" class="hud-val mono">ADC:480 · 0g</span>
+          </div>
+          <div class="hud-div"></div>
+          <div class="hud-cell">
+            <span class="hud-lbl">NVS BIN COUNTS</span>
+            <span id="hud-nvs" class="hud-val mono accent">M:0 W:0 G:0 D:0</span>
+          </div>
+        </div>
+
+        <div class="hint-toast">
+          🖱️ ড্র্যাগ করে ঘোরান · স্ক্রল করে জুম · যেকোনো মডিউল/সেন্সর/বিনে ক্লিক করে পিন ও সেফটি প্রুফ দেখুন
+        </div>
+      </div>
+
+      <!-- INLINE SCHEMATIC DIAGRAM VIEW (when clicking 📐 Schematic beside 3D Model) -->
+      <section id="schematic-pane" class="schematic-pane hidden" aria-label="Verified IEEE Schematic Diagram">
+        <div class="sch-toolbar">
+          <div class="sch-title">
+            <strong>Verified IEEE Monochrome Electrical Schematic (Rev 1.0)</strong>
+            <span>Classic Continuous-Wire Format · A2 Landscape · Dual-Rail Power Isolation · ESP32 + PCA9685 + 16×2 LCD</span>
+          </div>
+          <div class="sch-controls">
+            <button id="sch-zoom-out" class="pill-btn" title="Zoom Out">➖</button>
+            <span id="sch-zoom-val" class="mono zoom-pill">100%</span>
+            <button id="sch-zoom-in" class="pill-btn" title="Zoom In">➕</button>
+            <button id="sch-zoom-fit" class="pill-btn" title="Fit to Viewport">⊡ Fit</button>
+            <a href="./assets/Waste_Sorting_Robotic_Arm_Schematic.pdf" download class="pill-btn primary">⬇ Download A2 PDF</a>
+            <button id="sch-back-3d" class="pill-btn accent">🧊 Back to 3D</button>
+          </div>
+        </div>
+        <div id="sch-scroll" class="sch-scroll">
+          <img id="sch-img" src="./assets/Waste_Sorting_Robotic_Arm_Schematic.png" alt="Autonomous Multi-Sensor Waste Sorting Robotic Arm IEEE Electrical Schematic" draggable="false" />
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT CONTROL & ENGINEERING INSPECTOR SIDEBAR -->
+    <aside class="sidebar">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="sim" role="tab" aria-selected="true">⚡ Live Sim</button>
+        <button class="tab-btn" data-tab="inspector" role="tab" aria-selected="false">🔍 Inspector</button>
+        <button class="tab-btn" data-tab="proof" role="tab" aria-selected="false">✅ Spec &amp; Proof</button>
+      </div>
+
+      <!-- TAB 1: LIVE SIMULATION -->
+      <div id="tab-sim" class="tab-panel active">
+        <!-- 1. Power Rails & Bin Mode -->
+        <section class="card">
+          <h2 class="card-title">১. আইসোলেটেড পাওয়ার রেল ও মোড (Dual-Rail Power)</h2>
+          <div class="toggle-grid">
+            <label class="toggle-item">
+              <input id="sw-pwr-logic" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label"><strong>+5V Logic</strong><small>ESP32 + LCD + Sensors</small></span>
+            </label>
+            <label class="toggle-item">
+              <input id="sw-pwr-servo" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label"><strong>+5V 4A Servo</strong><small>PCA9685 V+ Isolated</small></span>
+            </label>
+            <label class="toggle-item">
+              <input id="sw-pwr-12v" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label"><strong>+12V Aux Rail</strong><small>LJ12A3 Inductive</small></span>
+            </label>
+            <label class="toggle-item">
+              <input id="sw-mode-4bin" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label"><strong>4-Bin Mode</strong><small>HX711 Glass Bin ON</small></span>
+            </label>
+          </div>
+          <div class="sound-row">
+            <label class="mini-check">
+              <input id="sw-sound" type="checkbox" checked />
+              <span>🔊 Piezo Buzzer Audio (GPIO 25 · 1× OK / 2× Fault)</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 2. Drop Waste Item on Sensing Pad -->
+        <section class="card">
+          <h2 class="card-title">২. সেন্সিং প্যাডে ওয়েস্ট আইটেম রাখুন (Drop Item)</h2>
+          <div class="waste-grid">
+            <button class="waste-btn metal" data-drop="metal">
+              <span class="w-ico">🪙</span>
+              <span class="w-name">Metal (40°)</span>
+              <small>Coin / Bolt / Can</small>
+            </button>
+            <button class="waste-btn wet" data-drop="wet">
+              <span class="w-ico">🍊</span>
+              <span class="w-name">Wet (85°)</span>
+              <small>Fruit Peel / Tissue</small>
+            </button>
+            <button class="waste-btn glass" data-drop="glass" id="btn-drop-glass">
+              <span class="w-ico">🫙</span>
+              <span class="w-name">Glass (130°)</span>
+              <small>Dense Vial / Jar</small>
+            </button>
+            <button class="waste-btn dry" data-drop="dry">
+              <span class="w-ico">📄</span>
+              <span class="w-name">Dry (170°)</span>
+              <small>Paper / Plastic Cap</small>
+            </button>
+          </div>
+          <button class="waste-btn priority-test" data-drop="wet_metal">
+            ⚠️ <strong>Wet Metal Priority Test</strong> — LJ12A3 + Moisture একসাথে ট্রিগার (P1 Metal জিতবে!)
+          </button>
+
+          <div class="action-row">
+            <button id="btn-auto" class="act-btn start">▶ AUTO DEMO</button>
+            <button id="btn-fault" class="act-btn hold">🚨 FAULT 2×</button>
+            <button id="btn-reset-nvs" class="act-btn reset">↺ RESET NVS</button>
+          </div>
+
+          <!-- 5-State Non-Blocking FSM Stepper -->
+          <div class="fsm-pipeline" id="fsm-pipeline">
+            <span class="fsm-pill active" data-fsm="IDLE">1.IDLE</span>
+            <span class="fsm-arr">→</span>
+            <span class="fsm-pill" data-fsm="SENSE">2.SENSE</span>
+            <span class="fsm-arr">→</span>
+            <span class="fsm-pill" data-fsm="PICK">3.PICK</span>
+            <span class="fsm-arr">→</span>
+            <span class="fsm-pill" data-fsm="PLACE">4.PLACE</span>
+            <span class="fsm-arr">→</span>
+            <span class="fsm-pill" data-fsm="UPDATE">5.UPD</span>
+          </div>
+
+          <div id="sim-status" class="mini-status">
+            প্রস্তুত (1. IDLE · Home 0°) — উপরের যেকোনো ওয়েস্ট আইটেম ড্রপ করে সর্টিং দেখুন।
+          </div>
+        </section>
+
+        <!-- 3. Sensor Calibration & Trajectory Controls -->
+        <section class="card">
+          <h2 class="card-title">৩. সেন্সর থ্রেশহোল্ড ও স্মুথ ট্র্যাজেক্টরি (Calibration)</h2>
+          <div class="slider-group">
+            <div class="slider-hdr">
+              <label for="rng-wet-th">Moisture Wet Threshold (GPIO 34 ADC1)</label>
+              <span id="val-wet-th" class="mono badge">2048</span>
+            </div>
+            <input id="rng-wet-th" type="range" min="1000" max="3400" step="32" value="2048" />
+            <small class="slider-note">10× ADC Moving Average (0–4095) · ADC1 avoids Wi-Fi conflicts</small>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-hdr">
+              <label for="rng-glass-th">HX711 Glass Weight Threshold (GPIO 32/33)</label>
+              <span id="val-glass-th" class="mono badge">50 g</span>
+            </div>
+            <input id="rng-glass-th" type="range" min="20" max="180" step="5" value="50" />
+            <small class="slider-note">Separates dense glass vial/jar (&gt;50g) from light dry paper/plastic</small>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-hdr">
+              <label for="rng-speed">Servo Interpolation Step Speed (1–2°/step)</label>
+              <span id="val-speed" class="mono badge">18 ms</span>
+            </div>
+            <input id="rng-speed" type="range" min="8" max="30" step="1" value="18" />
+            <small class="slider-note">Smooth non-blocking millis() stepping prevents current spikes</small>
+          </div>
+        </section>
+
+        <!-- 4. Live 16x2 I2C LCD Mirror -->
+        <section class="card">
+          <h2 class="card-title">৪. লাইভ 16×2 I2C LCD (Addr 0x27 · NVS Persistent)</h2>
+          <div id="lcd-mirror" class="lcd-screen">
+            <div id="lcd-row-1" class="lcd-line">READY: PLACE OBJ</div>
+            <div id="lcd-row-2" class="lcd-line">M:0 W:0 G:0 D:0 </div>
+          </div>
+          <div class="bin-counters-row">
+            <div class="bc metal"><span>METAL</span><strong id="cnt-metal" class="mono">0</strong></div>
+            <div class="bc wet"><span>WET</span><strong id="cnt-wet" class="mono">0</strong></div>
+            <div class="bc glass"><span>GLASS</span><strong id="cnt-glass" class="mono">0</strong></div>
+            <div class="bc dry"><span>DRY</span><strong id="cnt-dry" class="mono">0</strong></div>
+          </div>
+        </section>
+
+        <!-- 5. 12 Live Hardware Status LEDs -->
+        <section class="card">
+          <h2 class="card-title">৫. ১২টি লাইভ হার্ডওয়্যার স্ট্যাটাস LED</h2>
+          <div class="led-grid">
+            <div class="led-chip" id="led-pwr5v"><i class="orb green on"></i><span>PWR 5V</span></div>
+            <div class="led-chip" id="led-srv5v"><i class="orb green on"></i><span>SRV 5V4A</span></div>
+            <div class="led-chip" id="led-aux12v"><i class="orb amber on"></i><span>12V IND</span></div>
+            <div class="led-chip" id="led-i2c"><i class="orb cyan on"></i><span>I2C BUS</span></div>
+
+            <div class="led-chip" id="led-ir"><i class="orb green"></i><span>IR PAD</span></div>
+            <div class="led-chip" id="led-lj12"><i class="orb amber"></i><span>LJ12A3</span></div>
+            <div class="led-chip" id="led-moist"><i class="orb cyan"></i><span>MOIST</span></div>
+            <div class="led-chip" id="led-hx"><i class="orb purple"></i><span>HX711</span></div>
+
+            <div class="led-chip" id="led-b1"><i class="orb amber"></i><span>BIN1 40°</span></div>
+            <div class="led-chip" id="led-b2"><i class="orb cyan"></i><span>BIN2 85°</span></div>
+            <div class="led-chip" id="led-b3"><i class="orb purple"></i><span>BIN3 130°</span></div>
+            <div class="led-chip" id="led-b4"><i class="orb green"></i><span>BIN4 170°</span></div>
+          </div>
+        </section>
+
+        <!-- 6. Live Oscilloscope Waveform -->
+        <section class="card">
+          <h2 class="card-title">৬. লাইভ সিগন্যাল ওয়েভফর্ম (PWM0 · ADC34 · HX711)</h2>
+          <div class="scope-box">
+            <canvas id="scope-canvas" width="320" height="88"></canvas>
+            <div class="scope-legend">
+              <span><i style="background:#f59e0b"></i> CH0 Base PWM</span>
+              <span><i style="background:#38bdf8"></i> ADC34 Moisture</span>
+              <span><i style="background:#a855f7"></i> HX711 Weight</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: HARDWARE & PIN INSPECTOR -->
+      <div id="tab-inspector" class="tab-panel">
+        <section class="card">
+          <h2 class="card-title">কম্পোনেন্ট সিলেক্ট করুন (অথবা 3D-তে ক্লিক করুন)</h2>
+          <div id="part-chips" class="part-chips"></div>
+        </section>
+
+        <section class="card" id="inspector-detail">
+          <!-- Populated dynamically by app.js -->
+        </section>
+      </div>
+
+      <!-- TAB 3: PDF SPECIFICATION, PRIORITY TABLE, BOM & CHECKLIST -->
+      <div id="tab-proof" class="tab-panel">
+        <section class="proof-banner">
+          <div class="proof-badge">✓ 100% PDF SPEC VERIFIED · LIVE WOKWI TESTED</div>
+          <p>
+            <strong>Autonomous Multi-Sensor Waste Sorting Robotic Arm</strong> — সকল পিনআউট, ৫-স্টেট নন-ব্লকিং FSM,
+            ১০× ADC ফিল্টারিং, ডুয়াল-রেইল পাওয়ার আইসোলেশন এবং NVS লগিং পিডিএফ গাইড অনুযায়ী যাচাইকৃত।
+          </p>
+          <div class="proof-btns">
+            <a href="./assets/Waste_Sorting_Robotic_Arm_Schematic.pdf" download class="pill-btn primary">⬇ ডাউনলোড A2 PDF</a>
+            <button id="btn-proof-fullscreen" class="pill-btn">🔍 ফুলস্ক্রিন স্কিমেটিক</button>
+            <a href="https://wokwi.com/projects/484820245070804993" target="_blank" rel="noopener" class="pill-btn wokwi">⚡ Open Wokwi Sim</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">ম্যাটেরিয়াল ক্লাসিফিকেশন প্রায়োরিটি ও বিন অ্যাঙ্গেল</h2>
+          <table class="spec-table">
+            <thead>
+              <tr><th>Bin</th><th>Class</th><th>Angle</th><th>Trigger Sensor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">B1 (P1)</td><td><span class="tag metal">METAL</span></td><td class="mono">40°</td><td>LJ12A3 Inductive (GPIO 26)</td></tr>
+              <tr><td class="mono">B2 (P2)</td><td><span class="tag wet">WET</span></td><td class="mono">85°</td><td>Moisture 10× Avg (GPIO 34)</td></tr>
+              <tr><td class="mono">B3 (P3)</td><td><span class="tag glass">GLASS*</span></td><td class="mono">130°</td><td>HX711 Load Cell (GPIO 32/33)</td></tr>
+              <tr><td class="mono">B4 (P4)</td><td><span class="tag dry">DRY</span></td><td class="mono">170°</td><td>Default (No Trigger Active)</td></tr>
+            </tbody>
+          </table>
+          <p class="eng-note">
+            <strong>Engineering Note (3-Bin vs 4-Bin):</strong> কম খরচের ইন্ডাক্টিভ ও ময়েশ্চার সেন্সর কাচ ও শুকনো প্লাস্টিক আলাদা করতে পারে না। লাইভ ডেমোতে সর্বোচ্চ রিলায়েবিলিটির জন্য প্রথমে 3-Bin (Metal, Wet, Dry) তৈরি করুন এবং 4th Glass Bin এর জন্য সেন্সিং প্যাডের নিচে <code>Load Cell + HX711</code> যুক্ত করুন।
+          </p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">প্রি-ডেমো হার্ডওয়্যার ভেরিফিকেশন চেকলিস্ট (PDF Sec. 6)</h2>
+          <ul class="check-list">
+            <li><label><input type="checkbox" checked /> <span>Verify <strong>Common GND</strong> between 5V 4A servo PSU, 12V aux rail, and ESP32 MCU</span></label></li>
+            <li><label><input type="checkbox" checked /> <span>Confirm <strong>PCA9685 V+</strong> uses external 5V 4A–5A rail (never draw from MCU 5V)</span></label></li>
+            <li><label><input type="checkbox" checked /> <span>Confirm <strong>LJ12A3 signal</strong> stays ≤ 3.3V via PC817 optocoupler / divider before GPIO 26</span></label></li>
+            <li><label><input type="checkbox" checked /> <span>Verify shared <strong>I2C Bus</strong> (GPIO 21/22): PCA9685 (<code>0x40</code>) + 16×2 LCD (<code>0x27</code>)</span></label></li>
+            <li><label><input type="checkbox" checked /> <span>Calibrate wet (GPIO 34 ADC1) &amp; weight (HX711) thresholds with 10× mean average</span></label></li>
+            <li><label><input type="checkbox" checked /> <span>Verify all four bin angles (<code>40°</code>, <code>85°</code>, <code>130°</code>, <code>170°</code>) with empty gripper first</span></label></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">হার্ডওয়্যার BOM ও কোর্স অ্যালাইনমেন্ট (5/5 Pass)</h2>
+          <table class="spec-table bom-table">
+            <thead>
+              <tr><th>Category</th><th>Component</th><th>Interface</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>MCU</td><td>ESP32 DevKit V1</td><td class="mono">I2C/ADC/GPIO</td></tr>
+              <tr><td>Arm Kit</td><td>4-DOF Acrylic/Metal Frame</td><td class="mono">Mechanical</td></tr>
+              <tr><td>Servos</td><td>3× MG996R + 1× SG90</td><td class="mono">50 Hz PWM</td></tr>
+              <tr><td>Driver</td><td>PCA9685 16-Ch Module</td><td class="mono">I2C 0x40</td></tr>
+              <tr><td>Presence</td><td>IR Obstacle / HC-SR04</td><td class="mono">GPIO 27</td></tr>
+              <tr><td>Metal</td><td>LJ12A3-4-Z/BX Inductive</td><td class="mono">GPIO 26 (Opto)</td></tr>
+              <tr><td>Wet/Dry</td><td>Raindrop / Moisture Pad</td><td class="mono">GPIO 34 ADC1</td></tr>
+              <tr><td>Glass*</td><td>Load Cell + HX711</td><td class="mono">GPIO 32 / 33</td></tr>
+              <tr><td>Feedback</td><td>16×2 I2C LCD + Buzzer</td><td class="mono">0x27 / GPIO 25</td></tr>
+              <tr><td>Power</td><td>5V 4A–5A + 12V Dual-Rail</td><td class="mono">Common GND</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FULLSCREEN SCHEMATIC MODAL OVERLAY (Matches Demo UX) -->
+  <div id="schematic-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-sch-title">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div>
+          <h3 id="modal-sch-title">Verified IEEE Monochrome Schematic Diagram (Rev 1.0)</h3>
+          <p>Classic Continuous-Wire Format · A2 Landscape · ESP32 + PCA9685 (0x40) + 16×2 LCD (0x27) + Dual-Rail Power Isolation</p>
+        </div>
+        <div class="modal-actions">
+          <button id="modal-zoom-out" class="pill-btn">➖</button>
+          <span id="modal-zoom-val" class="mono zoom-pill">100%</span>
+          <button id="modal-zoom-in" class="pill-btn">➕</button>
+          <button id="modal-zoom-fit" class="pill-btn">⊡ Fit</button>
+          <a href="./assets/Waste_Sorting_Robotic_Arm_Schematic.pdf" download class="pill-btn primary">⬇ Download PDF</a>
+          <button id="btn-close-modal" class="pill-btn">✕ Close</button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body">
+        <img id="modal-sch-img" src="./assets/Waste_Sorting_Robotic_Arm_Schematic.png" alt="Verified IEEE Schematic Diagram" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

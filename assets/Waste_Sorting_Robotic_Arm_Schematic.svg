@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2384" height="1684" viewBox="0 0 2384 1684">
+<rect width="2384" height="1684" fill="#ffffff"/>
+<rect x="24" y="24" width="2336" height="1636" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+<rect x="32" y="32" width="2320" height="1620" fill="none" stroke="#0f172a" stroke-width="1.0"/>
+<text x="1192.0" y="74" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#0f172a">Autonomous Multi-Sensor Waste Sorting Robotic Arm — Electrical Schematic (Rev 1.0 — Verified)</text>
+<text x="1192.0" y="98" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#334155">Standalone Embedded System · ESP32 DevKit V1 + PCA9685 (0x40) + 16×2 I2C LCD (0x27) + 4-DOF Servos (3×MG996R, 1×SG90) + IR + LJ12A3 + Moisture + HX711 + Dual-Rail Isolation</text>
+<line x1="48" y1="114" x2="2336" y2="114" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<rect x="50" y="134" width="2284" height="378" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="7,5"/>
+<rect x="64" y="124" width="808.4" height="20" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="72" y="138" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">SECTION A — ISOLATED DUAL-RAIL POWER SUPPLY, LJ12A3 3.3V PROTECTION, BUZZER DRIVER &amp; 16×2 I2C LCD (0x27)</text>
+<rect x="76" y="174" width="108" height="70" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="130" y="198" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">J1: SERVO PSU</text>
+<text x="130" y="215" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">5V 4A-5A DC</text>
+<text x="130" y="232" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#475569">(Isolated Rail)</text>
+<line x1="184" y1="196" x2="224" y2="196" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<rect x="224" y="188" width="38" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+<line x1="224" y1="196" x2="262" y2="196" stroke="#0f172a" stroke-width="1.4" stroke-linecap="square"/>
+<text x="243" y="182" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">F1 5A</text>
+<line x1="262" y1="196" x2="444" y2="196" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<polygon points="444,196 453,187 711.8,187 711.8,205 453,205" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="458" y="199.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">+5V_SERVO (4A-5A -&gt; PCA9685 V+ ONLY)</text>
+<circle cx="304" cy="196" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="304" y1="196" x2="304" y2="231.0" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<line x1="292" y1="231.0" x2="316" y2="231.0" stroke="#0f172a" stroke-width="2.3" stroke-linecap="square"/>
+<path d="M 292 241.0 Q 304 236.0 316 241.0" fill="none" stroke="#0f172a" stroke-width="2.1"/>
+<text x="288" y="229.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+</text>
+<line x1="304" y1="239.0" x2="304" y2="274" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<text x="320" y="233.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="start" fill="#0f172a">C1</text>
+<text x="320" y="247.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#334155">1000uF/16V</text>
+<circle cx="392" cy="196" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="392" y1="196" x2="392" y2="231.0" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<line x1="380" y1="231.0" x2="404" y2="231.0" stroke="#0f172a" stroke-width="2.3" stroke-linecap="square"/>
+<line x1="380" y1="239.0" x2="404" y2="239.0" stroke="#0f172a" stroke-width="2.3" stroke-linecap="square"/>
+<line x1="392" y1="239.0" x2="392" y2="274" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<text x="408" y="233.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="start" fill="#0f172a">C2</text>
+<text x="408" y="247.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#334155">100nF</text>
+<polyline points="184,228 210,228 210,274 660,274" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="304" cy="274" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<circle cx="392" cy="274" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<rect x="76" y="304" width="108" height="66" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="130" y="326" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">J2: LOGIC 5V</text>
+<text x="130" y="343" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#0f172a">USB / 5V 1A</text>
+<text x="130" y="358" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#475569">(ESP32 &amp; LCD)</text>
+<line x1="184" y1="324" x2="350" y2="324" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="280" cy="324" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="280" y1="324" x2="280" y2="352.0" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<line x1="268" y1="352.0" x2="292" y2="352.0" stroke="#0f172a" stroke-width="2.3" stroke-linecap="square"/>
+<path d="M 268 362.0 Q 280 357.0 292 362.0" fill="none" stroke="#0f172a" stroke-width="2.1"/>
+<text x="264" y="350.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+</text>
+<line x1="280" y1="360.0" x2="280" y2="388" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<text x="296" y="354.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="start" fill="#0f172a">C3</text>
+<text x="296" y="368.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#334155">10uF</text>
+<polygon points="350,324 359,315 556.6,315 556.6,333 359,333" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="364" y="327.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">+5V_LOGIC (ESP32 VIN / LCD)</text>
+<polyline points="184,354 210,354 210,388 660,388" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="280" cy="388" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<rect x="76" y="412" width="108" height="66" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="130" y="434" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">J3: 12V AUX</text>
+<text x="130" y="451" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#0f172a">6V-12V DC</text>
+<text x="130" y="466" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#475569">(LJ12A3 Rail)</text>
+<line x1="184" y1="432" x2="350" y2="432" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="280" cy="432" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="280" y1="432" x2="280" y2="456.0" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<line x1="268" y1="456.0" x2="292" y2="456.0" stroke="#0f172a" stroke-width="2.3" stroke-linecap="square"/>
+<path d="M 268 466.0 Q 280 461.0 292 466.0" fill="none" stroke="#0f172a" stroke-width="2.1"/>
+<text x="264" y="454.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+</text>
+<line x1="280" y1="464.0" x2="280" y2="488" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<text x="296" y="458.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="start" fill="#0f172a">C4</text>
+<text x="296" y="472.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#334155">100uF/25V</text>
+<polygon points="350,432 359,423 529.4,423 529.4,441 359,441" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="364" y="435.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">+12V_AUX (LJ12A3 BROWN)</text>
+<polyline points="184,460 210,460 210,488 660,488" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="280" cy="488" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="660" y1="274" x2="660" y2="488" stroke="#0f172a" stroke-width="3.0" stroke-linecap="square"/>
+<circle cx="660" cy="274" r="5.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<circle cx="660" cy="388" r="5.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<circle cx="660" cy="488" r="5.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="660" y1="488" x2="660" y2="502" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="647" y1="502" x2="673" y2="502" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="652" y1="508" x2="668" y2="508" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="656.5" y1="514" x2="663.5" y2="514" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<rect x="520" y="404" width="130" height="62" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="585" y="424" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">STAR COMMON</text>
+<text x="585" y="439" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">GND TIE POINT</text>
+<text x="585" y="454" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#334155">5V_SRV+5V+12V+MCU</text>
+<rect x="456" y="224" width="336" height="42" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.4"/>
+<text x="624" y="241" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.1" font-weight="bold" text-anchor="middle" fill="#0f172a">POWER ISOLATION RULE: Never power servos from MCU 5V!</text>
+<text x="624" y="257" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#334155">5V 4A-5A feeds PCA9685 V+ only; Common GND linked.</text>
+<rect x="814" y="166" width="492" height="326" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="826" y="185" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">LJ12A3 12V -&gt; 3.3V GPIO PROTECTION STAGE (U4: PC817)</text>
+<line x1="862" y1="226" x2="862" y2="212" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="852" y1="212" x2="872" y2="212" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="862" y="206" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+12V_AUX</text>
+<polyline points="862,226 862,242.0 856,244.5 868,249.5 856,254.5 868,259.5 856,264.5 868,269.5 862,272.0 862,288" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="850" y="255.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="end" fill="#0f172a">R1</text>
+<text x="850" y="269.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="end" fill="#334155">1kΩ</text>
+<polyline points="862,288 862,304 940,304" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<polygon points="900,356 891,347 781.8,347 781.8,365 891,365" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="886" y="359.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="end" fill="#0f172a">LJ12A3_NPN_OUT</text>
+<line x1="900" y1="356" x2="940" y2="356" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<rect x="940" y="276" width="146" height="110" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="1013" y="294" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">U4: PC817</text>
+<line x1="940" y1="304" x2="968" y2="304" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="968" y1="304" x2="968" y2="318" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<polygon points="959,318 977,318 968,334" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="959" y1="334" x2="977" y2="334" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<line x1="968" y1="334" x2="968" y2="356" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="940" y1="356" x2="968" y2="356" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="986" y1="320" x2="1004" y2="326" stroke="#0f172a" stroke-width="1.2" stroke-linecap="square"/>
+<line x1="986" y1="332" x2="1004" y2="338" stroke="#0f172a" stroke-width="1.2" stroke-linecap="square"/>
+<line x1="1022" y1="314" x2="1022" y2="344" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="1022" y1="320" x2="1044" y2="304" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="1044" y1="304" x2="1086" y2="304" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="1022" y1="338" x2="1044" y2="356" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="1044" y1="356" x2="1086" y2="356" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<polygon points="1042,354 1034,353 1038,347" fill="#0f172a"/>
+<text x="947" y="300" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#0f172a">1</text>
+<text x="947" y="352" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#0f172a">2</text>
+<text x="1075" y="300" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#0f172a">4</text>
+<text x="1075" y="352" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#0f172a">3</text>
+<line x1="1130" y1="226" x2="1130" y2="212" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1120" y1="212" x2="1140" y2="212" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="1130" y="206" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3_LOGIC</text>
+<polyline points="1130,226 1130,242.0 1124,244.5 1136,249.5 1124,254.5 1136,259.5 1124,264.5 1136,269.5 1130,272.0 1130,288" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1142" y="255.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="start" fill="#0f172a">R2</text>
+<text x="1142" y="269.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#334155">10kΩ</text>
+<polyline points="1130,288 1130,304 1086,304" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1130" cy="304" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="1130" y1="304" x2="1158" y2="304" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<polygon points="1158,304 1167,295 1283.0,295 1283.0,313 1167,313" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1172" y="307.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">METAL -&gt; GPIO26</text>
+<polyline points="1086,356 1130,356 1130,384" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<line x1="1130" y1="384" x2="1130" y2="398" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1117" y1="398" x2="1143" y2="398" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="1122" y1="404" x2="1138" y2="404" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1126.5" y1="410" x2="1133.5" y2="410" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="1130" y="423" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">GND</text>
+<text x="830" y="444" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#334155">Active-LOW output on metal detection (0V=Metal, 3.3V=Idle).</text>
+<text x="830" y="462" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#334155">Alternative: 10kΩ/4.7kΩ resistive divider + 3.3V Zener clamp.</text>
+<text x="830" y="480" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Guarantees GPIO 26 never exceeds 3.3V ESP32 logic limit.</text>
+<rect x="1328" y="166" width="396" height="326" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="1340" y="185" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.8" font-weight="bold" text-anchor="start" fill="#0f172a">LOCAL AUDIO FEEDBACK (GPIO 25 -&gt; NPN -&gt; BUZZER)</text>
+<polygon points="1434,344 1425,335 1322.6,335 1322.6,353 1425,353" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1420" y="347.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="end" fill="#0f172a">BUZZER_GPIO25</text>
+<polyline points="1434,344 1448.0,344 1450.5,338 1455.5,350 1460.5,338 1465.5,350 1470.5,338 1475.5,350 1478.0,344 1492,344" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1463.0" y="333" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">R3</text>
+<text x="1463.0" y="362" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="middle" fill="#334155">1kΩ</text>
+<line x1="1492" y1="344" x2="1516" y2="344" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="1538" cy="344" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="1516" y1="344" x2="1532" y2="344" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1532" y1="333" x2="1532" y2="355" stroke="#0f172a" stroke-width="2.8" stroke-linecap="square"/>
+<line x1="1532" y1="339" x2="1550" y2="329" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1550" y1="329" x2="1550" y2="318" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1532" y1="349" x2="1550" y2="359" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1550" y1="359" x2="1550" y2="370" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polygon points="1548,358 1540,357 1543,351" fill="#0f172a"/>
+<text x="1563" y="340" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">Q1</text>
+<text x="1563" y="354" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">BC547 / 2N2222</text>
+<line x1="1550" y1="370" x2="1550" y2="398" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1550" y1="398" x2="1550" y2="412" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1537" y1="412" x2="1563" y2="412" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="1542" y1="418" x2="1558" y2="418" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1546.5" y1="424" x2="1553.5" y2="424" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="1550" y="437" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">GND</text>
+<line x1="1550" y1="318" x2="1550" y2="294" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="1550" cy="294" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<rect x="1522" y="236" width="56" height="42" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<circle cx="1550" cy="257" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<text x="1550" y="261" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BZ1</text>
+<line x1="1550" y1="278" x2="1550" y2="294" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1550" y1="236" x2="1550" y2="218" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1550" y1="218" x2="1550" y2="204" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1540" y1="204" x2="1560" y2="204" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="1550" y="198" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+5V_LOGIC</text>
+<circle cx="1550" cy="224" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<polyline points="1550,294 1618,294 1618,276" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<line x1="1618" y1="238" x2="1618" y2="249.0" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<line x1="1618" y1="265.0" x2="1618" y2="276" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square"/>
+<polygon points="1610,265.0 1626,265.0 1618,249.0" fill="none" stroke="#0f172a" stroke-width="1.7"/>
+<line x1="1609" y1="249.0" x2="1627" y2="249.0" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<text x="1632" y="256.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="start" fill="#0f172a">D1</text>
+<text x="1632" y="268.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">1N4148</text>
+<polyline points="1618,238 1618,224 1550,224" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1342" y="464" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#334155">Short tone (120ms): Sort OK · Double beep: Fault / WDT</text>
+<text x="1342" y="481" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#334155">NPN buffer isolates ESP32 GPIO25 from buzzer current.</text>
+<rect x="1748" y="166" width="562" height="326" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="1760" y="185" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">LOCAL VISUAL FEEDBACK — 16×2 I2C LCD (0x27) &amp; I2C PULL-UPS</text>
+<line x1="1816" y1="224" x2="1816" y2="210" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1806" y1="210" x2="1826" y2="210" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="1816" y="204" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3</text>
+<line x1="1884" y1="224" x2="1884" y2="210" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1874" y1="210" x2="1894" y2="210" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="1884" y="204" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3</text>
+<polyline points="1816,224 1816,238.0 1810,240.5 1822,245.5 1810,250.5 1822,255.5 1810,260.5 1822,265.5 1816,268.0 1816,282" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1804" y="251.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="end" fill="#0f172a">R4</text>
+<text x="1804" y="265.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="end" fill="#334155">4.7kΩ</text>
+<polyline points="1884,224 1884,238.0 1878,240.5 1890,245.5 1878,250.5 1890,255.5 1878,260.5 1890,265.5 1884,268.0 1884,282" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="1896" y="251.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="start" fill="#0f172a">R5</text>
+<text x="1896" y="265.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#334155">4.7kΩ</text>
+<rect x="1992" y="246" width="296" height="214" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="2140.0" y="269" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">U3: LCD1602-I2C</text>
+<text x="2140.0" y="286" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">16×2 Character LCD + PCF8574T</text>
+<text x="2140.0" y="301" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#475569">I2C Addr: 0x27 (Shared Bus)</text>
+<line x1="1976" y1="300" x2="1992" y2="300" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1999" y="304" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GND</text>
+<text x="1988" y="295" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">1</text>
+<line x1="1976" y1="336" x2="1992" y2="336" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1999" y="340" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">VCC (+5V)</text>
+<text x="1988" y="331" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">2</text>
+<line x1="1976" y1="372" x2="1992" y2="372" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1999" y="376" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">SDA</text>
+<text x="1988" y="367" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">3</text>
+<line x1="1976" y1="408" x2="1992" y2="408" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1999" y="412" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">SCL</text>
+<text x="1988" y="403" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">4</text>
+<rect x="2084" y="318" width="186" height="62" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+<text x="2094" y="342" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">SORT: METAL B1</text>
+<text x="2094" y="364" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">M:12 W:8 G:5 D:9</text>
+<text x="2177" y="406" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#475569">Live FSM + NVS Counts</text>
+<polyline points="1976,300 1950,300 1950,428" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<line x1="1950" y1="428" x2="1950" y2="442" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1937" y1="442" x2="1963" y2="442" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="1942" y1="448" x2="1958" y2="448" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1946.5" y1="454" x2="1953.5" y2="454" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="1950" y="467" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">GND</text>
+<polyline points="1976,336 1964,336 1964,224" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<line x1="1964" y1="224" x2="1964" y2="210" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1954" y1="210" x2="1974" y2="210" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="1964" y="204" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+5V_LOGIC</text>
+<polyline points="1976,372 1816,372 1816,282" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1816" cy="372" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<polyline points="1976,408 1884,408 1884,282" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1884" cy="408" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="1816" y1="372" x2="1816" y2="560" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="1884" y1="408" x2="1884" y2="594" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<text x="1808" y="514" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="bold" text-anchor="end" fill="#0f172a">I2C_SDA</text>
+<text x="1892" y="514" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="bold" text-anchor="start" fill="#0f172a">I2C_SCL</text>
+<rect x="50" y="536" width="2284" height="526" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="7,5"/>
+<rect x="64" y="526" width="664.0" height="20" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="72" y="540" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">SECTION B — STATIONARY SENSING PAD (MULTI-SENSOR INPUTS) &amp; ESP32 DEVKIT V1 CONTROLLER</text>
+<rect x="74" y="564" width="548" height="478" fill="#fbfdff" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="90" y="586" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.2" font-weight="bold" text-anchor="start" fill="#0f172a">STATIONARY SENSING PAD (PICKUP ZONE — 0° BASE COORDINATE)</text>
+<rect x="96" y="604" width="294" height="92" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="108" y="627" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#0f172a">S1: IR PRESENCE</text>
+<text x="108" y="644" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">IR Obstacle / HC-SR04</text>
+<text x="108" y="659" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#475569">500ms Settle (INT/Debounced)</text>
+<line x1="390" y1="626" x2="406" y2="626" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="630" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">VCC</text>
+<text x="394" y="621" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">1</text>
+<line x1="390" y1="652" x2="406" y2="652" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="656" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GND</text>
+<text x="394" y="647" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">2</text>
+<line x1="390" y1="678" x2="406" y2="678" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="682" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">OUT</text>
+<text x="394" y="673" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">3</text>
+<line x1="426" y1="626" x2="426" y2="612" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="416" y1="612" x2="436" y2="612" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="426" y="606" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3</text>
+<line x1="406" y1="626" x2="426" y2="626" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="406" y1="652" x2="464" y2="652" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="464" y1="652" x2="464" y2="666" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="451" y1="666" x2="477" y2="666" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="456" y1="672" x2="472" y2="672" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="460.5" y1="678" x2="467.5" y2="678" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<rect x="96" y="712" width="294" height="92" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="108" y="735" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#0f172a">S2: LJ12A3-4-Z/BX</text>
+<text x="108" y="752" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">Inductive Metal Sensor</text>
+<text x="108" y="767" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#475569">Priority 1 · NPN · 6-12V DC</text>
+<line x1="390" y1="734" x2="406" y2="734" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="738" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">12V</text>
+<text x="394" y="729" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">BRN</text>
+<line x1="390" y1="760" x2="406" y2="760" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="764" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GND</text>
+<text x="394" y="755" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">BLU</text>
+<line x1="390" y1="786" x2="406" y2="786" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="790" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">OUT</text>
+<text x="394" y="781" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">BLK</text>
+<line x1="426" y1="734" x2="426" y2="720" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="416" y1="720" x2="436" y2="720" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="426" y="714" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+12V</text>
+<line x1="406" y1="734" x2="426" y2="734" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="406" y1="760" x2="464" y2="760" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="464" y1="760" x2="464" y2="774" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="451" y1="774" x2="477" y2="774" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="456" y1="780" x2="472" y2="780" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="460.5" y1="786" x2="467.5" y2="786" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<line x1="406" y1="786" x2="488" y2="786" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polygon points="488,786 497,777 585.8,777 585.8,795 497,795" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="502" y="789.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">TO U4 PC817</text>
+<rect x="96" y="820" width="294" height="92" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="108" y="843" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#0f172a">S3: MOISTURE PAD</text>
+<text x="108" y="860" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">Raindrop / Capacitive</text>
+<text x="108" y="875" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#475569">Priority 2 · AO · 10× Avg</text>
+<line x1="390" y1="842" x2="406" y2="842" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="846" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">VCC</text>
+<text x="394" y="837" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">1</text>
+<line x1="390" y1="868" x2="406" y2="868" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="872" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GND</text>
+<text x="394" y="863" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">2</text>
+<line x1="390" y1="894" x2="406" y2="894" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="383" y="898" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">AO</text>
+<text x="394" y="889" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">3</text>
+<line x1="426" y1="842" x2="426" y2="828" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="416" y1="828" x2="436" y2="828" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="426" y="822" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3</text>
+<line x1="406" y1="842" x2="426" y2="842" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="406" y1="868" x2="464" y2="868" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="464" y1="868" x2="464" y2="882" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="451" y1="882" x2="477" y2="882" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="456" y1="888" x2="472" y2="888" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="460.5" y1="894" x2="467.5" y2="894" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<rect x="96" y="932" width="114" height="94" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+<text x="153" y="956" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">LOAD CELL</text>
+<text x="153" y="974" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#0f172a">5kg Strain</text>
+<text x="153" y="990" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#475569">Wheatstone</text>
+<text x="153" y="1006" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="middle" fill="#334155">E+/E-/A-/A+</text>
+<line x1="210" y1="948" x2="248" y2="948" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="229" y="945" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#0f172a">E+</text>
+<line x1="210" y1="966" x2="248" y2="966" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="229" y="963" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#0f172a">E-</text>
+<line x1="210" y1="984" x2="248" y2="984" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="229" y="981" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#0f172a">A-</text>
+<line x1="210" y1="1002" x2="248" y2="1002" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="229" y="999" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#0f172a">A+</text>
+<rect x="248" y="926" width="214" height="104" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="260" y="949" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#0f172a">U5: HX711</text>
+<text x="260" y="966" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">24-Bit Weight ADC</text>
+<text x="260" y="981" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#475569">Priority 3 (Glass)</text>
+<line x1="462" y1="946" x2="478" y2="946" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="455" y="950" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">VCC</text>
+<text x="466" y="941" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">1</text>
+<line x1="462" y1="968" x2="478" y2="968" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="455" y="972" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GND</text>
+<text x="466" y="963" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">2</text>
+<line x1="462" y1="990" x2="478" y2="990" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="455" y="994" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">DT</text>
+<text x="466" y="985" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">3</text>
+<line x1="462" y1="1012" x2="478" y2="1012" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="455" y="1016" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">SCK</text>
+<text x="466" y="1007" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">4</text>
+<line x1="498" y1="946" x2="498" y2="932" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="488" y1="932" x2="508" y2="932" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="498" y="926" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3</text>
+<line x1="478" y1="946" x2="498" y2="946" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="478" y1="968" x2="536" y2="968" stroke="#0f172a" stroke-width="1.6" stroke-linecap="square"/>
+<line x1="536" y1="968" x2="536" y2="982" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="523" y1="982" x2="549" y2="982" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="528" y1="988" x2="544" y2="988" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="532.5" y1="994" x2="539.5" y2="994" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<rect x="878" y="580" width="518" height="434" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="1137.0" y="603" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">U1: ESP32 DEVKIT V1 (ESP32-WROOM-32)</text>
+<text x="1137.0" y="620" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Standalone Multi-Sensor Embedded Controller</text>
+<text x="1137.0" y="635" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#475569">240 MHz Dual-Core · NVS Flash · Hardware Watchdog Timer</text>
+<line x1="862" y1="678" x2="878" y2="678" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="885" y="682" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO27 (IR_OUT)</text>
+<text x="874" y="673" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P12</text>
+<line x1="862" y1="736" x2="878" y2="736" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="885" y="740" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO26 (METAL)</text>
+<text x="874" y="731" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P11</text>
+<line x1="862" y1="894" x2="878" y2="894" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="885" y="898" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO34 (ADC1)</text>
+<text x="874" y="889" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P06</text>
+<line x1="862" y1="952" x2="878" y2="952" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="885" y="956" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO32 (HX_DT)</text>
+<text x="874" y="947" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P08</text>
+<line x1="862" y1="994" x2="878" y2="994" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="885" y="998" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO33 (HX_SCK)</text>
+<text x="874" y="989" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P09</text>
+<line x1="1396" y1="666" x2="1412" y2="666" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1389" y="670" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GPIO21 (I2C_SDA)</text>
+<text x="1400" y="661" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">P33</text>
+<line x1="1396" y1="712" x2="1412" y2="712" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1389" y="716" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GPIO22 (I2C_SCL)</text>
+<text x="1400" y="707" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">P36</text>
+<line x1="1396" y1="762" x2="1412" y2="762" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1389" y="766" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GPIO25 (BUZZER)</text>
+<text x="1400" y="757" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">P10</text>
+<line x1="1396" y1="848" x2="1412" y2="848" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1389" y="852" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">VIN (+5V_LOGIC)</text>
+<text x="1400" y="843" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">P15</text>
+<line x1="1396" y1="902" x2="1412" y2="902" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1389" y="906" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">3V3_OUT (+3V3)</text>
+<text x="1400" y="897" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">P01</text>
+<line x1="1396" y1="958" x2="1412" y2="958" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="1389" y="962" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">GND (STAR_GND)</text>
+<text x="1400" y="953" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">P14</text>
+<rect x="1018" y="774" width="240" height="146" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="1138" y="794" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">FIRMWARE KERNEL</text>
+<text x="1138" y="814" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="middle" fill="#0f172a">Non-Blocking millis()</text>
+<text x="1138" y="834" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="middle" fill="#334155">5-State FSM Engine</text>
+<text x="1138" y="854" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="middle" fill="#334155">10× ADC + HX711 Avg</text>
+<text x="1138" y="874" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="middle" fill="#334155">1-2°/18ms Servo Step</text>
+<text x="1138" y="894" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="middle" fill="#334155">NVS Counts + WDT Boot</text>
+<line x1="406" y1="678" x2="862" y2="678" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<text x="742" y="670" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="middle" fill="#0f172a">IR_PRESENCE_SIG (3.3V / INT)</text>
+<polygon points="786,736 777,727 667.8,727 667.8,745 777,745" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="772" y="739.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="end" fill="#0f172a">METAL_DET (U4)</text>
+<line x1="786" y1="736" x2="862" y2="736" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<line x1="406" y1="894" x2="862" y2="894" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<text x="742" y="886" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="middle" fill="#0f172a">MOISTURE_AO (ADC1 · 10× Avg)</text>
+<polyline points="478,990 674,990 674,952 862,952" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="768" y="945" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="middle" fill="#0f172a">HX711_DT</text>
+<polyline points="478,1012 706,1012 706,994 862,994" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="778" y="1009" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="middle" fill="#0f172a">HX711_SCK</text>
+<polyline points="1412,666 1816,666" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1816" cy="666" r="4.5" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="1816" y1="560" x2="1816" y2="1122" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<text x="1612" y="658" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#0f172a">SHARED I2C_SDA BUS (GPIO 21 -&gt; LCD 0x27 &amp; PCA9685 0x40)</text>
+<polyline points="1412,712 1884,712" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+<circle cx="1884" cy="712" r="4.5" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="1884" y1="594" x2="1884" y2="1142" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<text x="1612" y="704" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#0f172a">SHARED I2C_SCL BUS (GPIO 22 -&gt; LCD 0x27 &amp; PCA9685 0x40)</text>
+<line x1="1412" y1="762" x2="1480" y2="762" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<polygon points="1480,762 1489,753 1686.6,753 1686.6,771 1489,771" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1494" y="765.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">BUZZER_GPIO25 -&gt; Q1 (SEC A)</text>
+<line x1="1412" y1="848" x2="1480" y2="848" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<polygon points="1480,848 1489,839 1632.2,839 1632.2,857 1489,857" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1494" y="851.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">+5V_LOGIC (FROM J2)</text>
+<line x1="1412" y1="902" x2="1480" y2="902" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<polygon points="1480,902 1489,893 1666.2,893 1666.2,911 1489,911" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1494" y="905.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">+3V3_LOGIC (SENSORS/I2C)</text>
+<polyline points="1412,958 1462,958 1462,998" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+<line x1="1462" y1="998" x2="1462" y2="1012" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1449" y1="1012" x2="1475" y2="1012" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="1454" y1="1018" x2="1470" y2="1018" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="1458.5" y1="1024" x2="1465.5" y2="1024" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="1462" y="1037" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">STAR_GND</text>
+<rect x="1934" y="578" width="376" height="452" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+<text x="2122" y="602" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">FIRMWARE FINITE STATE MACHINE</text>
+<text x="2122" y="620" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="middle" fill="#475569">Non-Blocking millis() · Zero delay()</text>
+<rect x="1956" y="640" width="332" height="56" fill="#ffffff" stroke="#0f172a" stroke-width="1.7" rx="5"/>
+<text x="1970" y="662" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">1. IDLE</text>
+<text x="1970" y="682" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">Arm at Home (0°) · Wait IR GPIO27</text>
+<line x1="2122" y1="696" x2="2122" y2="712" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polygon points="2117,708 2127,708 2122,715" fill="#0f172a"/>
+<rect x="1956" y="716" width="332" height="56" fill="#ffffff" stroke="#0f172a" stroke-width="1.7" rx="5"/>
+<text x="1970" y="738" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">2. SENSE</text>
+<text x="1970" y="758" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">500ms settle · 10× ADC/HX711 avg · Classify</text>
+<line x1="2122" y1="772" x2="2122" y2="788" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polygon points="2117,784 2127,784 2122,791" fill="#0f172a"/>
+<rect x="1956" y="792" width="332" height="56" fill="#ffffff" stroke="#0f172a" stroke-width="1.7" rx="5"/>
+<text x="1970" y="814" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">3. PICK</text>
+<text x="1970" y="834" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">Step 1-2°/18ms to pad · Close gripper · Lift</text>
+<line x1="2122" y1="848" x2="2122" y2="864" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polygon points="2117,860 2127,860 2122,867" fill="#0f172a"/>
+<rect x="1956" y="868" width="332" height="56" fill="#ffffff" stroke="#0f172a" stroke-width="1.7" rx="5"/>
+<text x="1970" y="890" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">4. PLACE</text>
+<text x="1970" y="910" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">Rotate to Bin (40/85/130/170°) · Release</text>
+<line x1="2122" y1="924" x2="2122" y2="940" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polygon points="2117,936 2127,936 2122,943" fill="#0f172a"/>
+<rect x="1956" y="944" width="332" height="56" fill="#ffffff" stroke="#0f172a" stroke-width="1.7" rx="5"/>
+<text x="1970" y="966" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">5. UPDATE</text>
+<text x="1970" y="986" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="normal" text-anchor="start" fill="#334155">Save NVS count · Update LCD · Beep · Home</text>
+<rect x="50" y="1086" width="2284" height="548" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="7,5"/>
+<rect x="64" y="1076" width="717.1999999999999" height="20" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text x="72" y="1090" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="start" fill="#0f172a">SECTION C — PCA9685 I2C PWM DRIVER (0x40), 4-DOF ROBOTIC ARM ACTUATORS &amp; VERIFICATION TABLES</text>
+<polyline points="1816,1122 104,1122 104,1240 248,1240" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+<polyline points="1884,1142 128,1142 128,1276 248,1276" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+<text x="980" y="1116" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#0f172a">I2C_SDA (GPIO 21)</text>
+<text x="980" y="1137" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="middle" fill="#0f172a">I2C_SCL (GPIO 22)</text>
+<rect x="264" y="1166" width="294" height="366" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+<text x="411.0" y="1189" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">U2: PCA9685</text>
+<text x="411.0" y="1206" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">16-Ch 12-Bit Hardware PWM</text>
+<text x="411.0" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#475569">I2C: 0x40 · 50 Hz Servo Frame</text>
+<line x1="248" y1="1240" x2="264" y2="1240" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1244" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">SDA</text>
+<text x="260" y="1235" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P27</text>
+<line x1="248" y1="1276" x2="264" y2="1276" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1280" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">SCL</text>
+<text x="260" y="1271" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P26</text>
+<line x1="248" y1="1316" x2="264" y2="1316" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1320" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">VCC (3.3V)</text>
+<text x="260" y="1311" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P28</text>
+<line x1="248" y1="1354" x2="264" y2="1354" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1358" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">OE (EN)</text>
+<text x="260" y="1349" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P23</text>
+<line x1="248" y1="1392" x2="264" y2="1392" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1396" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">ADDR (0x40)</text>
+<text x="260" y="1387" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">A0-5</text>
+<line x1="248" y1="1430" x2="264" y2="1430" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1434" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">GND</text>
+<text x="260" y="1425" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">P14</text>
+<line x1="248" y1="1480" x2="264" y2="1480" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="271" y="1484" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="start" fill="#0f172a">V+ (5V 4A)</text>
+<text x="260" y="1475" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="end" fill="#475569">TB+</text>
+<line x1="558" y1="1240" x2="574" y2="1240" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="551" y="1244" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">PWM0 (BASE)</text>
+<text x="562" y="1235" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">CH0</text>
+<line x1="558" y1="1324" x2="574" y2="1324" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="551" y="1328" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">PWM1 (SHLDR)</text>
+<text x="562" y="1319" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">CH1</text>
+<line x1="558" y1="1408" x2="574" y2="1408" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="551" y="1412" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">PWM2 (ELBOW)</text>
+<text x="562" y="1403" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">CH2</text>
+<line x1="558" y1="1492" x2="574" y2="1492" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<text x="551" y="1496" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.2" font-weight="bold" text-anchor="end" fill="#0f172a">PWM3 (GRIP)</text>
+<text x="562" y="1487" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="normal" text-anchor="start" fill="#475569">CH3</text>
+<line x1="206" y1="1316" x2="206" y2="1302" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="196" y1="1302" x2="216" y2="1302" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="206" y="1296" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+3V3</text>
+<line x1="206" y1="1316" x2="248" y2="1316" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<polyline points="248,1354 206,1354 206,1430 248,1430" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+<line x1="248" y1="1392" x2="206" y2="1392" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="206" cy="1392" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<circle cx="206" cy="1430" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="206" y1="1430" x2="206" y2="1554" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="206" y1="1554" x2="206" y2="1568" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="193" y1="1568" x2="219" y2="1568" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="198" y1="1574" x2="214" y2="1574" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="202.5" y1="1580" x2="209.5" y2="1580" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="206" y="1593" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">STAR_GND</text>
+<polygon points="248,1480 239,1471 109.4,1471 109.4,1489 239,1489" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+<text x="234" y="1483.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="end" fill="#0f172a">+5V_SERVO (4A-5A)</text>
+<text x="411" y="1516" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#334155">Zero-Jitter 50Hz · 544-2400µs</text>
+<line x1="642" y1="1196" x2="642" y2="1554" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<line x1="642" y1="1196" x2="642" y2="1182" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="632" y1="1182" x2="652" y2="1182" stroke="#0f172a" stroke-width="2.4" stroke-linecap="square"/>
+<text x="642" y="1176" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">+5V_SERVO (4A)</text>
+<line x1="680" y1="1236" x2="680" y2="1554" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="680" y1="1554" x2="680" y2="1568" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="667" y1="1568" x2="693" y2="1568" stroke="#0f172a" stroke-width="2.2" stroke-linecap="square"/>
+<line x1="672" y1="1574" x2="688" y2="1574" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<line x1="676.5" y1="1580" x2="683.5" y2="1580" stroke="#0f172a" stroke-width="1.5" stroke-linecap="square"/>
+<text x="680" y="1593" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">STAR_GND</text>
+<line x1="574" y1="1240" x2="722" y2="1240" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<text x="606" y="1235" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="bold" text-anchor="middle" fill="#0f172a">PWM0</text>
+<circle cx="642" cy="1259" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="642" y1="1259" x2="722" y2="1259" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="680" cy="1276" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="680" y1="1276" x2="722" y2="1276" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<rect x="722" y="1224" width="308" height="66" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="732" y="1243" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">PWM</text>
+<text x="732" y="1262" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">V+</text>
+<text x="732" y="1279" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">GND</text>
+<circle cx="994" cy="1257" r="21" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="994" y="1262" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">M1</text>
+<text x="776" y="1243" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">M1: BASE SERVO</text>
+<text x="776" y="1260" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#334155">MG996R (High Torque)</text>
+<text x="776" y="1276" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="start" fill="#475569">CH0 · 0°/40°/85°/130°/170°</text>
+<line x1="574" y1="1324" x2="722" y2="1324" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<text x="606" y="1319" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="bold" text-anchor="middle" fill="#0f172a">PWM1</text>
+<circle cx="642" cy="1343" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="642" y1="1343" x2="722" y2="1343" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="680" cy="1360" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="680" y1="1360" x2="722" y2="1360" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<rect x="722" y="1308" width="308" height="66" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="732" y="1327" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">PWM</text>
+<text x="732" y="1346" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">V+</text>
+<text x="732" y="1363" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">GND</text>
+<circle cx="994" cy="1341" r="21" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="994" y="1346" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">M2</text>
+<text x="776" y="1327" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">M2: SHOULDER SERVO</text>
+<text x="776" y="1344" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#334155">MG996R (High Torque)</text>
+<text x="776" y="1360" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="start" fill="#475569">CH1 · Arm Lift &amp; Reach</text>
+<line x1="574" y1="1408" x2="722" y2="1408" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<text x="606" y="1403" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="bold" text-anchor="middle" fill="#0f172a">PWM2</text>
+<circle cx="642" cy="1427" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="642" y1="1427" x2="722" y2="1427" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="680" cy="1444" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="680" y1="1444" x2="722" y2="1444" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<rect x="722" y="1392" width="308" height="66" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="732" y="1411" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">PWM</text>
+<text x="732" y="1430" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">V+</text>
+<text x="732" y="1447" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">GND</text>
+<circle cx="994" cy="1425" r="21" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="994" y="1430" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">M3</text>
+<text x="776" y="1411" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">M3: ELBOW SERVO</text>
+<text x="776" y="1428" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#334155">MG996R (High Torque)</text>
+<text x="776" y="1444" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="start" fill="#475569">CH2 · Forearm Elevation</text>
+<line x1="574" y1="1492" x2="722" y2="1492" stroke="#0f172a" stroke-width="2.0" stroke-linecap="square"/>
+<text x="606" y="1487" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="bold" text-anchor="middle" fill="#0f172a">PWM3</text>
+<circle cx="642" cy="1511" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="642" y1="1511" x2="722" y2="1511" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<circle cx="680" cy="1528" r="4.0" fill="#0f172a" stroke="#0f172a" stroke-width="0.5"/>
+<line x1="680" y1="1528" x2="722" y2="1528" stroke="#0f172a" stroke-width="1.8" stroke-linecap="square"/>
+<rect x="722" y="1476" width="308" height="66" fill="#f8fafc" stroke="#0f172a" stroke-width="2.0"/>
+<text x="732" y="1495" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">PWM</text>
+<text x="732" y="1514" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">V+</text>
+<text x="732" y="1531" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="bold" text-anchor="start" fill="#0f172a">GND</text>
+<circle cx="994" cy="1509" r="21" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="994" y="1514" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">M4</text>
+<text x="776" y="1495" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="start" fill="#0f172a">M4: GRIPPER SERVO</text>
+<text x="776" y="1512" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#334155">SG90 / MG90S Micro</text>
+<text x="776" y="1528" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.4" font-weight="normal" text-anchor="start" fill="#475569">CH3 · Claw Open/Close</text>
+<text x="876" y="1574" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#0f172a">4-DOF PICK-AND-PLACE ROBOTIC ARM (ACRYLIC / METAL FRAME)</text>
+<rect x="1072" y="1172" width="620" height="212" fill="#ffffff" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="1072" y="1172" width="620" height="30" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="1382.0" y="1192" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">TABLE 1: MATERIAL CLASSIFICATION PRIORITY &amp; BIN ANGLES (VERIFIED)</text>
+<rect x="1072" y="1202" width="620" height="28" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+<text x="1080" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="start" fill="#0f172a">Bin/Prio</text>
+<text x="1156" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="start" fill="#0f172a">Category</text>
+<line x1="1148" y1="1202" x2="1148" y2="1384" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1248" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="start" fill="#0f172a">Primary Trigger Sensor</text>
+<line x1="1240" y1="1202" x2="1240" y2="1384" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1450" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="start" fill="#0f172a">Angle</text>
+<line x1="1442" y1="1202" x2="1442" y2="1384" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1526" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="bold" text-anchor="start" fill="#0f172a">Example Test Items</text>
+<line x1="1518" y1="1202" x2="1518" y2="1384" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<line x1="1072" y1="1230" x2="1692" y2="1230" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1080" y="1254" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Bin 1 (P1)</text>
+<text x="1156" y="1254" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">METAL</text>
+<text x="1248" y="1254" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">LJ12A3 Inductive (GPIO 26)</text>
+<text x="1450" y="1254" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">40°</text>
+<text x="1526" y="1254" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">Coin, bolt, aluminum can</text>
+<line x1="1072" y1="1268.5" x2="1692" y2="1268.5" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1080" y="1292.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Bin 2 (P2)</text>
+<text x="1156" y="1292.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">WET</text>
+<text x="1248" y="1292.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">Moisture Pad 10×Avg (GPIO 34)</text>
+<text x="1450" y="1292.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">85°</text>
+<text x="1526" y="1292.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">Wet tissue, fruit peel</text>
+<line x1="1072" y1="1307.0" x2="1692" y2="1307.0" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1080" y="1331.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Bin 3 (P3)</text>
+<text x="1156" y="1331.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">GLASS*</text>
+<text x="1248" y="1331.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">HX711 Load Cell (GPIO 32/33)</text>
+<text x="1450" y="1331.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">130°</text>
+<text x="1526" y="1331.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">Small glass vial or jar</text>
+<line x1="1072" y1="1345.5" x2="1692" y2="1345.5" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1080" y="1369.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Bin 4 (P4)</text>
+<text x="1156" y="1369.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">DRY</text>
+<text x="1248" y="1369.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">Default (no trigger active)</text>
+<text x="1450" y="1369.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">170°</text>
+<text x="1526" y="1369.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">Dry paper, plastic cap</text>
+<rect x="1072" y="1400" width="620" height="198" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="1072" y="1400" width="620" height="28" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/>
+<text x="1382.0" y="1419" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">PRE-DEMO HARDWARE VERIFICATION &amp; SAFETY CHECKLIST</text>
+<text x="1086" y="1450" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">[✓] Common GND linked: 5V 4A-5A Servo PSU + 12V Aux + ESP32 GND</text>
+<text x="1086" y="1474" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">[✓] Isolated Servo Rail: PCA9685 V+ fed by 5V 4A-5A (NEVER MCU 5V)</text>
+<text x="1086" y="1498" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">[✓] LJ12A3 Logic Limit: PC817 Optocoupler / Divider keeps GPIO26 ≤ 3.3V</text>
+<text x="1086" y="1522" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">[✓] I2C Bus Sharing: GPIO21(SDA)/GPIO22(SCL) → PCA9685(0x40) + LCD(0x27)</text>
+<text x="1086" y="1546" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">[✓] Calibrate Wet (GPIO34 ADC1) &amp; Weight (HX711) with 10× mean average</text>
+<text x="1086" y="1570" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="normal" text-anchor="start" fill="#0f172a">[✓] Dry-run verify Bin angles (40°, 85°, 130°, 170°) &amp; 3-Bin / 4-Bin mode</text>
+<rect x="1714" y="1172" width="598" height="426" fill="#ffffff" stroke="#0f172a" stroke-width="2.0"/>
+<rect x="1714" y="1172" width="598" height="30" fill="#0f172a" stroke="#0f172a" stroke-width="1.6"/>
+<text x="2013.0" y="1192" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">TABLE 2: ESP32 REFERENCE WIRING &amp; POWER RAILS (PDF SEC. 4)</text>
+<rect x="1714" y="1202" width="598" height="28" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+<text x="1721" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Module / Signal</text>
+<text x="1899" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">ESP32 Pin</text>
+<line x1="1892" y1="1202" x2="1892" y2="1544" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="2025" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Power Rail</text>
+<line x1="2018" y1="1202" x2="2018" y2="1544" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="2137" y="1221" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.8" font-weight="bold" text-anchor="start" fill="#0f172a">Safety / Bus Note</text>
+<line x1="2130" y1="1202" x2="2130" y2="1544" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<line x1="1714" y1="1230" x2="2312" y2="1230" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1255" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">PCA9685 + 16×2 LCD</text>
+<text x="1899" y="1255" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO 21 / 22</text>
+<text x="2025" y="1255" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">3.3V / 5V</text>
+<text x="2137" y="1255" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">I2C 0x40 &amp; 0x27</text>
+<line x1="1714" y1="1269.25" x2="2312" y2="1269.25" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1294.25" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">4-DOF Arm Servos</text>
+<text x="1899" y="1294.25" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">PCA9685 Ch0-3</text>
+<text x="2025" y="1294.25" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">Ext 5V 4A-5A</text>
+<text x="2137" y="1294.25" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">PCA9685 V+ ONLY</text>
+<line x1="1714" y1="1308.5" x2="2312" y2="1308.5" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1333.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">IR Presence (OUT)</text>
+<text x="1899" y="1333.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO 27</text>
+<text x="2025" y="1333.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">3.3V</text>
+<text x="2137" y="1333.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">INT / Debounced</text>
+<line x1="1714" y1="1347.75" x2="2312" y2="1347.75" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1372.75" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">LJ12A3 Metal (OUT)</text>
+<text x="1899" y="1372.75" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO 26</text>
+<text x="2025" y="1372.75" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">6V-12V DC</text>
+<text x="2137" y="1372.75" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">Opto/Div ≤3.3V</text>
+<line x1="1714" y1="1387.0" x2="2312" y2="1387.0" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1412.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">Moisture Pad (AO)</text>
+<text x="1899" y="1412.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO 34 ADC1</text>
+<text x="2025" y="1412.0" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">3.3V</text>
+<text x="2137" y="1412.0" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">10× Avg · No WiFi</text>
+<line x1="1714" y1="1426.25" x2="2312" y2="1426.25" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1451.25" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">HX711 (DT / SCK)</text>
+<text x="1899" y="1451.25" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO 32 / 33</text>
+<text x="2025" y="1451.25" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">3.3V</text>
+<text x="2137" y="1451.25" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">Opt 4th Glass Bin</text>
+<line x1="1714" y1="1465.5" x2="2312" y2="1465.5" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1490.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">Active Piezo Buzzer</text>
+<text x="1899" y="1490.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">GPIO 25</text>
+<text x="2025" y="1490.5" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">3.3V via NPN</text>
+<text x="2137" y="1490.5" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">1 Beep OK / 2 Fault</text>
+<line x1="1714" y1="1504.75" x2="2312" y2="1504.75" stroke="#0f172a" stroke-width="1.0" stroke-linecap="square"/>
+<text x="1721" y="1529.75" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">NVS + Watchdog</text>
+<text x="1899" y="1529.75" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="start" fill="#0f172a">Internal Flash</text>
+<text x="2025" y="1529.75" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">ESP32 Core</text>
+<text x="2137" y="1529.75" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="normal" text-anchor="start" fill="#0f172a">Survives Power Loss</text>
+<rect x="1714" y="1544" width="598" height="54" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.2"/>
+<text x="2013.0" y="1566" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.6" font-weight="bold" text-anchor="middle" fill="#0f172a">✓ 100% STANDALONE HARDWARE · ZERO PC DEPENDENCY · DUAL-RAIL ISOLATED</text>
+<text x="2013.0" y="1586" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#334155">Note: Build 3-Bin (Metal/Wet/Dry) first; enable HX711 Load Cell for 4th Glass Bin.</text>
+<text x="50" y="1646" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="start" fill="#475569">DWG NO: WSRA-ESP32-REV1.0  |  SCALE: NTS  |  SHEET 1 OF 1  |  A2 LANDSCAPE (594×420 mm)</text>
+<text x="2334" y="1646" font-family="'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="10" font-weight="normal" text-anchor="end" fill="#475569">SPEC SOURCE: Waste_Sorting_Robotic_Arm_Project_Guide.pdf  |  VERIFIED EMBEDDED ARCHITECTURE</text>
+</svg>
